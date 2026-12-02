@@ -144,7 +144,7 @@ CSS의 모든 속성은 외우는 것이 아님
 ### MDN Web Docs 
 Mozilla Developer Network에서 제공하는 온라인 문서로, 웹 개발자와 디자이너를 위한 종합적인 참고 자료 
 HTML, CSS, JavaScript, 웹API, 개발 도구 등 웹 기술에 대한 정보를 제공
-MDN문서를 활요해야 하는 이유
+MDN문서를 활용해야 하는 이유
 정확성 및 신뢰성
 최신 웹 기술
 명확한 설명과 예제
@@ -167,7 +167,7 @@ flex item들이 배치되는 기본 축
 main start에서 시작하여 main end 방향으로 배치 (기본 값)
 -cross axis(교차 축)
 main axis에 수직인 축
-corss start에서 시작하여 crossend 방향으로 배치(기본 값)
+cross start에서 시작하여 crossend 방향으로 배치(기본 값)
 -flex container
 display: flex; 혹은 display: inline-flex;가 설정된 부모 요소
 이 컨테이너의 1차 자식 요소들이 Flex Item이 됨

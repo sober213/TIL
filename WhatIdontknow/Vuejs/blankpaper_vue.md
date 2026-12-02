@@ -2,46 +2,61 @@
 
 ### introduction of Vue
 
-#### 1 Vue.js
-프론트엔드 프레임워크 -> 초보자부터 전문가까지 폭넓게 쓰이는 JavaScript 기반 ??? 
-#### 2 CSR(Client Side Rendering?)
-클라이언트 편에서 작동하는 웹사이트 렌더링? 서버는 html 등 기본적인 뼈대만 넘겨주고
-클라이언트의 동적 반응으로 자바스크립트가 나머지를 그리는 형식
-어찌 보면 사용자에게 처리 부담을 떠넘기는 구조 + 새로고침 x
+#### 1 CSF(Client Side Framework)
+앱 내에서 상호작용하는 경우가 많아져 UI, UX를 감안한 프론트엔드 요함 -> 초보자부터 전문가까지 폭넓게 쓰이는 JavaScript 기반 프레임워크 
+#### 2 CSR(Client Side Rendering)
+클라이언트 편에서 서버는 뼈대만 있는 html 그리고 JavaScript를 넘겨주고
+클라이언트 측에서 자바스크립트가 html을 다시 그리는 형식 대표적으로 Angler, Vue등이 존재
+어찌 보면 사용자에게 처리 부담을 떠넘기는 구조, 서버는 SSR처럼 웹페이지를 만들어 주지 않고 두 개만 던지고 이후 API데이터만 보낸다
 #### 3 SPA(Single Page Application)
-단일 페이지 내에서 새로고침 x, 필요한 부분만 비동기적으로 받아와 갱신? 예시: 구글, SNS 
-컴포넌트-하나의 단일 페이지를 구성하는 블록 개념 
-일단 html을 받으면 서버에 API로 필요 데이터만 요청 -> JSON으로 받아와 변환, 적용 
-#### 4 선언적 개발?? -ref()
-스크립트에 있는 요소를 반응형 함수에 붙여 변수 변경이나 수정이 간단하게 이루어지는 편 
-createapp()으로 Vue 인스턴스 생성?(클래스?) -> ref()로 반응형 변경?(참조)-> mount.app('#app')
-으로 DOM(Django Objective Model?-> 객체 모델)에 연결 
-#### 5 Vue vs. Vanilla Java
-단점? SEO(검색 엔진 최적화) 노출에 불리(즉석에서 만드는 식이라 생성중인 html 내용을 평가하기 어려움)
-현재 하나하나 고치는 번거로운 과정 생략? 하이브리드 개념
-scripts? 직접 Ajax 등으로 비동기 데이터를 받아 고치지 않고 이래야 한다 선언하면 Vue가 그에 맞춰 다시 그림
+단일 페이지 내에서 새로고침 x, 필요한 부분만 비동기적으로 받아와 갱신. 예시: 구글, 페북, 인스타/ 일단 단일 페이지를 구축하고 나면 나머지 갱신은 API로 주고받은 데이터로 갱신, 전체를 새로고침하지 않음/ 매번 페이지를 만들어 보낼 필요가 없기에 서버 부하 줄어듦  
+#### 3.1 컴포넌트
+UI를 여러 개의 블록 단위로 쪼개 트리 구조 형태로 관리하는 개념. 재사용할 수 있고 관리가 용이   
+#### 4 선언적 렌더링 
+스크립트에 있는 요소를 반응형 함수에 붙여 변수 변경이나 수정이 간단하게 이루어지는 편, DOM을 직접 수정하기보다 데이터가 이러하다면 결과는 이러해야 한다고 정해놓으면 그걸 Vue가 반영해 준다/ createapp()으로 Vue 인스턴스 생성?(클래스?) -> ref()로 반응형(참조 형태)-> mount.app('#app')으로 DOM(Django Objective Model-> 객체 모델)에 탑재
+#### 4.1 반응형 함수 -ref()
+객체 형태로 script 안에서는 .value로 풀어야 됨/ 택배 상자 취급 .value로 누가 열고닫았는지 알게 해 준다 일반변수는 메모지라 알 수 없음/ template에서는 {{ example }} <- 콧수염 ??로 자동으로 택배 개봉됨    
+#### 5 CSR SSR 비교
+SEO(search engine optimize) 노출에 불리(즉석에서 생성중인 html 내용을 평가하기 어려움)
+하이브리드 개념 scripts? 직접 Ajax 등으로 비동기 데이터를 받아 고치지 않고 이래야 한다 선언하면 Vue가 그에 맞춰 다시 그림
 
 ### Basic Syntax 1
 
-#### 1 modifier
-const @ ()?/ 체이닝 가능? const @? prevent.self 부모자식 다 작동 방지? 
-class? <a></a>?? <h></h>? const? f12? 바인딩? CSS? 웹? body? head? 함수 호출? 
-기초적인 문법? 실적용? 골격? 제한? Web 용어? 진도? 변수? 링크? UrL? 
-#### 2 v-on
-@로 줄여 쓸 수 있음/ 무슨 v? vue? 스크립트 적용? const? if? else? javaScript? 
-우선순위? v-구문? 그리지 말라?/ Web문법?/ Django?/ JavaScripts?/ Vue.js
-탬플릿? 
+#### 1 template Syntax 
+template에서 Vue 자체 템플릿 구문을 써서 script와 html 값 바인딩(연결) 가능/ 콧수염 구문(text S?): 가장 기초가 되는 구문. 텍스트를 ??연결?? / raw-html: 콧수염 구문은? 텍스트만 봐서 html 형식 인식 못하니 ??로 바인딩?/ id: ?? 선언?
+#### 1.1 v? expression
+콧수염 구문 내에 하나의 값으로 표현될 수 있는 표현식 연달아 삽입 가능  
+#### 2 Directive
+v-구문을 붙여 script데이터와 html요소를 바인딩
 #### 3 v-show
 조건?
 #### 4 v-for
 여러 개의 데이터(iterable), 배열, 인덱스 개념?
 #### 5
+const @ ()?/ 체이닝 가능? const @? prevent.self 부모자식 다 작동 방지? 
+class? <a></a>?? <h></h>? const? f12? 바인딩? CSS? 웹? body? head? 함수 호출? 
+기초적인 문법? 실적용? 골격? 제한? Web 용어? 진도? 변수? 링크? UrL? 
 
 ### Basic Syntax 2
 
 ### SFC(Single File Components)
-#### 1
+#### 1 SFC
+templates?/ scripts/ style?을 하나로 모아 구성한 컴포넌트 구현 양식? 설계 템플릿 하나, 로직을 담당하는 scripts 하나, 꾸미는 style
+#### 2 npm
+nodejs package manager - 설계도
+nodejs package manager lock - 실제 장바구니 
+#### 3 Vite
+의존성 패키지, index.html 등을 하나로 번들링해 배포나 변경이 쉽게 가능한 형태로 만들어주는 프로그램? 
+#### 4 프로젝트 생성?
+#### 5 프로젝트 수정?
+
+### Component State Flow
+#### 1 단방향 데이터?
 #### 2
-#### 3
-#### 4
-#### 5
+#### 3 Parent & Child?
+부모 컴포넌트에서 자식 컴포넌트로? 서로 헷갈리지 않게 데이터를 주고받는 게 관건?
+#### 4 Props 데이터? 선언?
+디렉티브? 부모가 보낼 때는 html 형식이라 케밥 케이스 (kebab-case) 반면 자식이 props 역으로는 불가, 돌려보내려면 ??? camelCase로 보낸다 
+#### 5 동적 ???
+v-for? parentitems? 키를 쓴다? 객체 형태가 유리? 
+자식 컴포넌트의 테에엥 마마 = Emit event, $emit()
