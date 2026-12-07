@@ -23,22 +23,24 @@ SEO(search engine optimize) 노출에 불리(즉석에서 생성중인 html 내�
 ### Basic Syntax 1
 
 #### 1 template Syntax 
-template에서 Vue 자체 템플릿 구문을 써서 script와 html 값 바인딩(연결) 가능/ 콧수염 구문(text S?): 가장 기초가 되는 구문. 텍스트를 ??연결?? / raw-html: 콧수염 구문은? 텍스트만 봐서 html 형식 인식 못하니 ??로 바인딩?/ id: ?? 선언?
-#### 1.1 v? expression
+template에서 Vue 자체 템플릿 구문을 써서 script와 html 값 바인딩(연결) 가능/ 콧수염 구문(text S?): 가장 기초가 되는 구문. 텍스트를 ??연결?? / raw-html: 콧수염 구문은? 텍스트만 봐서 html 형식 인식 못하니 특정 구문으로 바인딩?
+#### 1.1 v???expression
 콧수염 구문 내에 하나의 값으로 표현될 수 있는 표현식 연달아 삽입 가능  
 #### 2 Directive
-v-구문을 붙여 script데이터와 html요소를 바인딩
-#### 3 v-show
-조건?
-#### 4 v-for
-여러 개의 데이터(iterable), 배열, 인덱스 개념?
-#### 5
-const @ ()?/ 체이닝 가능? const @? prevent.self 부모자식 다 작동 방지? 
-class? <a></a>?? <h></h>? const? f12? 바인딩? CSS? 웹? body? head? 함수 호출? 
-기초적인 문법? 실적용? 골격? 제한? Web 용어? 진도? 변수? 링크? UrL? 
+v-구문을 붙인 vue 특수속성 script와 html요소를 데이터 바인딩
+#### 2.1 v-bind
+Vue와 html 요소를 동적으로 바인딩해 적용하는 구문? 약어는 : 
+#### 2.2 v-on 
+Vue와 html 상 일어나는 이벤트를 인식해 그와 연결된 이벤트 핸들러를 호출하는 구문/ 약어(shorthand)는 @/ 버블링(반대는 캡처링, 거의 안 씀)
+#### 3 v-model  
+실시간 양방향 적용이 필요할 때 v-on + @input 방식과 v-model로 나뉨 v-model은 조합될 때까지 인식하지 않음 -> 한 글자씩 입력하는 경우는 v-on + @input 사용함/ Vue의 특수? 일반? $   
 
-### Basic Syntax 2
+### Basic Syntax 2 37/103
 
+#### 1 computed vs. method
+computed: 처음에 계산된 값을 캐싱(임시저장)해 뒀다가 기준 값을 변경하기 전까지 저장된 값을 돌려줌/ 여러번 요청해도 매번 다시 계산하지 않으니 비용 절감/ method: 호출할 때마다 인자값으로 다시 계산하는 메서드로도 표현할 수 있음/ 매번 다른 입력과 결과를 요구할 때 (예: 계산, ??) 씀  
+#### 2 v-if/ v-show
+v-if: 조건을 걸어 html요소에서 아예 빼버리거나 표시/ 가구를 창고에 집어넣어 그 방에서 안 보이게 하는 것/ 초기비용은 낮음(한 번 치우면 생성 전까지 x)/ 토글비용이 무거워짐(다시 보고 싶다고 하면 생성-> 창고에서 다시 빼 와야 하니까)/ v-show: html요소는 건드리지 않고 CSS style만 none값 처리해서 화면에 표시되지 않게 하는 구문/ 가구에 식탁보를 덮어 안 보이게 하기/ 매 렌더링마다 html요소는 표시 여부 무관하게 불러와야 하니 초기비용은 ^ but 토글비용이 저렴/
 ### SFC(Single File Components)
 #### 1 SFC
 templates?/ scripts/ style?을 하나로 모아 구성한 컴포넌트 구현 양식? 설계 템플릿 하나, 로직을 담당하는 scripts 하나, 꾸미는 style
