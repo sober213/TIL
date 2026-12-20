@@ -57,13 +57,13 @@ Vue 요소는 생성되고, DOM에 mount되고, 업데이트되었다 삭제되�
 ### SFC(Single File Components)
 
 #### 1 SFC
-template/ script/ style을 component라는 하나의 파일에 모아 방처럼 취급하는 개발방식 각각 구조 = template/ 데이터와 로직 = scripts/ 꾸미는 요소 = style 로 나뉨 
-#### 2 NPM(Node? Package manager)
-개발 시 필요한 수많은 의존성 프로그램들을 관리, 모아두고 다른 환경이나 개발자도 쉽게 사용할 수 있게 해주는 기능/ Vue가 대표적?이며 node package manage는 어떤 파일을 설치하고 환경을 조성할 때 필요한 요소 목록 = 필요 자재 리스트/ node package manage lock은 실제 환경에서 사용되는 의존성 파일을 정확하게 명시한 = 장바구니 명세서/ node ???은 실제 설치한 프로그램 파일들을 모아놓은 = 자재창고    
+template/ script/ style을 *.vue라는 하나의 파일에 모아 방처럼 취급하는 개발방식/ components의 구조 = template/ 데이터와 로직 = scripts/ 꾸미는 요소 = style 로 나뉨 
+#### 2 NPM(Node Package manager)
+개발 시 필요한 수많은 의존성 프로그램들을 관리, 모아두고 다른 환경이나 개발자도 쉽게 사용할 수 있게 해주는 기능/ Vue가 대표적, package.json은 어떤 파일을 설치하고 환경을 조성할 때 필요한 요소 목록 = 필요 자재 리스트/ package-lock.json은 실제 환경에서 사용되는 의존성 파일을 정확하게 명시한 = 장바구니 명세서/ node_modules는 실제 설치한 프로그램 파일들을 모아놓은 자재창고, 경우에 따라 무거워지니 gitignore에 포함    
 #### 3 Vite
-의존성 패키지, index.html 등 다양한 파일을 하나로 묶어(번들링) 배포가 용이하게 하는 빌드 프로그램   
+의존성 패키지, index.html 등 다양한 파일을 하나로 묶어(번들링) 배포가 용이하게 하는 빌드(소스 코드를 실제 프로그램으로 구현) 프로그램   
 #### 4 vue project
-npm create vue@latest? 명령어로 scaffolding, 기본적인 틀을 미리 제공해 줘 개발에 집중할 수 있는 환경 생성하는 명령어/ 구조상 src 자주 씀 components는 재사용 가능 한 UI조각/ App.vue는 모든 components를 포괄하는 root ?? index.html은 액자, main.js는 그림거는 사람(components를 모아 App.vue가 짠 ??를 DOM에 마운트), App은 그림
+npm create vue@latest? 명령어로 scaffolding, 기본적인 틀을 미리 제공해 줘 개발에 집중할 수 있는 환경 생성하는 명령어/ 구조상 src 자주 씀 components는 재사용 가능 한 UI조각/ App.vue는 모든 components를 포괄하는 root components/ index.html은 액자, main.js는 그림을 거는 사람(components를 모아 만든 App.vue를 #app DOM에 마운트), App은 그림
 #### 5 Virtual DOM
 Vue에서 개발자는 추상적 지시를 적고 이를 기반으로 DOM을 간접 조작한다. 이때 최상위 ??를 사용해 실제 DOM에 적용하기 전 가상의 DOM을 만들어 시뮬레이션, 변경 내역만 골라내 실제 DOM에는 단 한번만 반영하는 식으로 성능 개선 
 
@@ -78,3 +78,5 @@ Vue에서 개발자는 추상적 지시를 적고 이를 기반으로 DOM을 간
 #### 5 동적 ???
 v-for? parentitems? 키를 쓴다? 객체 형태가 유리? 
 자식 컴포넌트의 테에엥 마마 = Emit event, $emit()
+
+### 
