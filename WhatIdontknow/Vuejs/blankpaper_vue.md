@@ -24,13 +24,13 @@ SEO(search engine optimize) 노출에 불리(즉석에서 생성중인 html 내�
 ### Basic Syntax 1
 
 #### 1 template Syntax 
-HTML에서 Vue 자체 템플릿 구문을 써서 Vue 데이터 바인딩(연결) 가능/ 콧수염 구문(interpolation): 가장 기초가 되는 구문. 데이터를 {{}} 로 감싸 텍스트로 표현
+HTML에서 Vue 자체 템플릿 구문을 써서 Vue 데이터 바인딩(연결) 가능/ 콧수염 구문(text interpolation): 가장 기초가 되는 구문. 데이터를 {{}} 로 감싸 텍스트로 표현
 #### 1.1 v-html
 콧수염은 텍스트로만 인식하니 v-html을 쓰면 입력한 값을 그대로 HTML구문으로 실행함  
 #### 2 Directive
 v-구문을 붙인 Vue의 특수한 속성 
 #### 2.1 v-bind
-Vue와 html를 동적으로 묶는 구문. name-인자-적용? 인자에는 JS 표현식(하나의 값으로 표현되는 식) 하나 사용 가능 문장x/ []에 넣어 그 안의 인자를 객체화 가능?/ 데이터에서 화면으로 약어는 : 
+Vue와 html를 동적으로 묶는 구문. name-인자-적용? 인자에는 JS 표현식(하나의 값으로 표현되는 식) 하나 사용 가능 문장x/ []에 넣어 그 안의 인자를 객체화 가능?/ 데이터에서 화면으로 약어는 :(콜론)
 #### 2.2 v-on 
 Vue와 html 상 일어나는 이벤트를 인식해 그와 연결된 이벤트 핸들러를 호출하는 구문/ 약어(shorthand)는 @/ 버블링(반대는 캡처링, 거의 안 씀) 수식어(modifier)존재. .stop, .prevent 등이 존재하며 이벤트 조정 가능 preventDefault() 호출하는 식임. .stop은 이벤트 전파 자체를 방지, .prevent는 전파하되 기본 동작을 방지./ 여러 번 체이닝해 사용 가능, 쓴 순서대로 작동하니 유의 ex: event.self.prevent는 자신만 동작에서 제외 
 #### 3 v-model  
@@ -50,8 +50,8 @@ v-for로 배열이나 반복가능한 요소를 여러번 조건에 맞춰 재�
 #### 4 watch
 특정 반응형 변수를 추적하고 있다가 값의 변경이 감지되면 특정 콜백함수를 불러와 실행하는 기능 computed는 특정 값을 반환하나 watch는 값의 변경 시 행동만 수행하고 돌려주는 값 없음  
 
-#### 5 Vue life?? Hooks
-Vue 요소는 생성되고, DOM에 mount되고, 업데이트되었다 삭제되는 생애 주기를 가짐 Onmount? 마운트된 후 DOM등이 실행된 후에 실행되는 Hook, OnUpdate?? DOM요소가 변경되고 그게 반영된 직후 컴포넌트 요소에서 실행?
+#### 5 Vue LifeCycle Hooks
+Vue 요소는 생성되고, DOM에 mount되고, 업데이트되었다 삭제되는 생애 주기를 가짐/ Onmount? 마운트된 후 DOM등이 실행된 후에 실행되는 Hook, OnUpdate?? DOM요소가 변경되고 그게 반영된 직후 컴포넌트 요소에서 실행?
 
 
 ### SFC(Single File Components)
@@ -62,21 +62,23 @@ template/ script/ style을 *.vue라는 하나의 파일에 모아 방처럼 취�
 개발 시 필요한 수많은 의존성 프로그램들을 관리, 모아두고 다른 환경이나 개발자도 쉽게 사용할 수 있게 해주는 기능/ Vue가 대표적, package.json은 어떤 파일을 설치하고 환경을 조성할 때 필요한 요소 목록 = 필요 자재 리스트/ package-lock.json은 실제 환경에서 사용되는 의존성 파일을 정확하게 명시한 = 장바구니 명세서/ node_modules는 실제 설치한 프로그램 파일들을 모아놓은 자재창고, 경우에 따라 무거워지니 gitignore에 포함    
 #### 3 Vite
 의존성 패키지, index.html 등 다양한 파일을 하나로 묶어(번들링) 배포가 용이하게 하는 빌드(소스 코드를 실제 프로그램으로 구현) 프로그램   
-#### 4 vue project
-npm create vue@latest? 명령어로 scaffolding, 기본적인 틀을 미리 제공해 줘 개발에 집중할 수 있는 환경 생성하는 명령어/ 구조상 src 자주 씀 components는 재사용 가능 한 UI조각/ App.vue는 모든 components를 포괄하는 root components/ index.html은 액자, main.js는 그림을 거는 사람(components를 모아 만든 App.vue를 #app DOM에 마운트), App은 그림
+#### 4 Vue project
+npm create vue@latest/ 명령어로 scaffolding, 기본적인 틀을 미리 제공해 줘 개발에 집중할 수 있는 환경 생성하는 명령어/ 구조상 src 자주 씀 components는 재사용 가능 한 UI조각/ App.vue는 모든 components를 포괄하는 root components/ index.html은 액자, main.js는 그림을 거는 사람(components를 모아 만든 App.vue를 #app DOM에 마운트), App은 그림
 #### 5 Virtual DOM
 Vue에서 개발자는 추상적 지시를 적고 이를 기반으로 DOM을 간접 조작한다. 이때 최상위 ??를 사용해 실제 DOM에 적용하기 전 가상의 DOM을 만들어 시뮬레이션, 변경 내역만 골라내 실제 DOM에는 단 한번만 반영하는 식으로 성능 개선 
 
 
 ### Component State Flow
-#### 1 단방향 데이터?
-#### 2
-#### 3 Parent & Child?
-부모 컴포넌트에서 자식 컴포넌트로? 서로 헷갈리지 않게 데이터를 주고받는 게 관건?
-#### 4 Props 데이터? 선언?
-디렉티브? 부모가 보낼 때는 html 형식이라 케밥 케이스 (kebab-case) 반면 자식이 props 역으로는 불가, 돌려보내려면 ??? camelCase로 보낸다 
-#### 5 동적 ???
+#### 1 단방향 데이터 흐름
+애플리케이션 개발 및 수정 중 여러 개의 요소를 동시에 해야 할 경우 부모 요소에서 자식 요소로 내려보내는 편이 빠르다 but 양쪽에서 데이터를 변경할 수 있으면 문제가 발생했을 때 기준점을 찾기 곤란해 데이터 흐름을 단방향으로 고정 권장
+#### 2 Props
+Vue에서 상위->하위 컴포넌트로 Static/ Dynamic 요소를 내려보낼 때 쓰는 기능/ 부모가 보내고, 자식이 스크립트에서 선언한다
+#### 3 
+
+#### 4 Emit
+디렉티브? 부모가 보낼 때는 html 형식이라 케밥 케이스 (kebab-case) 역으로는 불가, Prop 받는다고 선언할 때 camelCase로 한다
+#### 5 동적 
 v-for? parentitems? 키를 쓴다? 객체 형태가 유리? 
-자식 컴포넌트의 테에엥 마마 = Emit event, $emit()
+자식 컴포넌트의 이벤트 돌려주기 = Emit event, $emit()
 
 ### 
